@@ -30,6 +30,13 @@ class FotoUygulamasi:
         )
         self.ac_butonu.pack(pady=10)
 
+        self.sifirla_butonu = tk.Button(
+            pencere,
+            text="Orijinale Dön",
+            command=self.orijinale_don
+        )
+        self.sifirla_butonu.pack(pady=5)        
+
         self.gri_butonu = tk.Button(
             pencere,
             text="Gri Tonlama",
@@ -120,6 +127,13 @@ class FotoUygulamasi:
             self.foto = self.orijinal.copy()
 
             self.fotografi_goster()
+
+    def orijinale_don(self):
+        if self.orijinal is None:
+            return
+
+        self.foto = self.orijinal.copy()
+        self.fotografi_goster()            
 
     def gri_uygula(self):
         if self.foto is None:

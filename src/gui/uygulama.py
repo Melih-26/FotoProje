@@ -35,7 +35,14 @@ class FotoUygulamasi:
             text="Orijinale Dön",
             command=self.orijinale_don
         )
-        self.sifirla_butonu.pack(pady=5)        
+        self.sifirla_butonu.pack(pady=5)  
+
+        self.kaydet_butonu = tk.Button(
+            pencere,
+            text="Fotoğraf Kaydet",
+            command=self.fotograf_kaydet
+        )
+        self.kaydet_butonu.pack(pady=5)              
 
         self.gri_butonu = tk.Button(
             pencere,
@@ -127,6 +134,21 @@ class FotoUygulamasi:
             self.foto = self.orijinal.copy()
 
             self.fotografi_goster()
+
+    def fotograf_kaydet(self):
+        if self.foto is None:
+            return
+
+        yol = filedialog.asksaveasfilename(
+            defaultextension=".png",
+            filetypes=[
+                ("PNG Dosyası", "*.png"),
+                ("JPEG Dosyası", "*.jpg")
+            ]
+        )
+
+        if yol:
+            self.foto.save(yol)            
 
     def orijinale_don(self):
         if self.orijinal is None:
